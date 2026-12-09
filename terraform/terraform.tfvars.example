@@ -1,0 +1,12 @@
+# TODO: Copie este arquivo para terraform.tfvars e preencha com seus valores reais
+# cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+# ATENÇÃO: terraform.tfvars está no .gitignore — nunca commite com senhas reais
+
+aws_region        = "us-east-1"
+project_name      = "moodle-challenge"
+ec2_instance_type = "t3.micro"
+ec2_public_key    = "ssh-rsa AAAAB3NzaC1yc2E... seu-usuario"
+ssh_allowed_cidr  = "SEU_IP/32"
+db_name           = "moodle"
+db_username       = "moodle"
+db_password       = "SENHA_FORTE_AQUI"
