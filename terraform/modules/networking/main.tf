@@ -104,6 +104,14 @@ resource "aws_security_group" "app" {
   }
 
   ingress {
+    description = "HTTP alternativo porta 8080"
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
     description = "SSH restrito ao IP do operador"
     from_port   = 22
     to_port     = 22
