@@ -23,7 +23,7 @@ data "aws_ami" "amazon_linux_2023" {
 # NÃO cria IAM role — o Learn Lab não permite
 # -----------------------------------------------------------------------------
 data "aws_iam_instance_profile" "lab" {
-  name = "LabRole"
+  name = "LabInstanceProfile"
 }
 
 # -----------------------------------------------------------------------------
@@ -49,6 +49,11 @@ resource "aws_instance" "moodle" {
   vpc_security_group_ids = [var.sg_app_id]
   key_name               = aws_key_pair.main.key_name
   iam_instance_profile   = data.aws_iam_instance_profile.lab.name
+
+  root_block_device {
+    volume_size = 20
+    volume_type = "gp3"
+  }
 
   user_data = templatefile("${path.module}/user_data.sh", {
     rds_host    = var.rds_address

@@ -45,7 +45,7 @@ services:
       - db_data:/var/lib/postgresql/data
 
   moodle:
-    image: bitnami/moodle:4
+    image: bitnami/moodle:latest
     restart: unless-stopped
     depends_on:
       db:
