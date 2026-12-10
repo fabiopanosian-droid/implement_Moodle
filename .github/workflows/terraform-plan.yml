@@ -58,7 +58,10 @@ jobs:
       # Step 6 — Gera o plano de execução e publica no resumo do job
       - name: Terraform Plan
         run: |
-          terraform plan -no-color 2>&1 | tee plan_output.txt
+          terraform plan -no-color \
+            -var="ec2_public_key=ssh-rsa AAAAB3NzaC1yc2E placeholder" \
+            -var="db_password=PlaceholderCI2024!" \
+            2>&1 | tee plan_output.txt
           echo "## Terraform Plan" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           cat plan_output.txt >> $GITHUB_STEP_SUMMARY
